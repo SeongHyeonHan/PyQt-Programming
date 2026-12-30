@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>560</width>
+    <height>420</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>다양한 Container</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QToolBox" name="toolBox">
+    <property name="geometry">
+     <rect>
+      <x>15</x>
+      <y>15</y>
+      <width>150</width>
+      <height>190</height>
+     </rect>
+    </property>
+    <widget class="QWidget" name="page">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>150</width>
+       <height>122</height>
+      </rect>
+     </property>
+     <attribute name="label">
+      <string>학년</string>
+     </attribute>
+     <widget class="QRadioButton" name="radioButton">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>1학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_2">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>2학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_3">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>66</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>3학년</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="page_2">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>98</width>
+       <height>28</height>
+      </rect>
+     </property>
+     <attribute name="label">
+      <string>성별</string>
+     </attribute>
+     <widget class="QRadioButton" name="radioButton_4">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>남자</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_5">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>여자</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QTabWidget" name="tabWidget">
+    <property name="geometry">
+     <rect>
+      <x>180</x>
+      <y>15</y>
+      <width>170</width>
+      <height>190</height>
+     </rect>
+    </property>
+    <widget class="QWidget" name="tab">
+     <attribute name="title">
+      <string>학년</string>
+     </attribute>
+     <widget class="QRadioButton" name="radioButton_6">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>1학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_7">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>2학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_8">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>66</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>3학년</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="tab_2">
+     <attribute name="title">
+      <string>성별</string>
+     </attribute>
+     <widget class="QRadioButton" name="radioButton_9">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>남자</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_10">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>여자</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QListWidget" name="listWidget">
+    <property name="geometry">
+     <rect>
+      <x>365</x>
+      <y>15</y>
+      <width>60</width>
+      <height>190</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>430</x>
+      <y>15</y>
+      <width>115</width>
+      <height>190</height>
+     </rect>
+    </property>
+    <widget class="QWidget" name="page_3">
+     <widget class="QRadioButton" name="radioButton_11">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>1학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_12">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>2학년</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_13">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>66</y>
+        <width>57</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>3학년</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="page_4">
+     <widget class="QRadioButton" name="radioButton_14">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>10</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>남자</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_15">
+      <property name="geometry">
+       <rect>
+        <x>15</x>
+        <y>38</y>
+        <width>49</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>여자</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QScrollArea" name="scrollArea">
+    <property name="geometry">
+     <rect>
+      <x>15</x>
+      <y>220</y>
+      <width>530</width>
+      <height>90</height>
+     </rect>
+    </property>
+    <property name="widgetResizable">
+     <bool>false</bool>
+    </property>
+    <widget class="QWidget" name="scrollAreaWidgetContents">
+     <property name="geometry">
+      <rect>
+       <x>0</x>
+       <y>0</y>
+       <width>800</width>
+       <height>200</height>
+      </rect>
+     </property>
+     <widget class="QLabel" name="lblBig">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>800</width>
+        <height>200</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Scroll Area 안에 들어 있는 큰 Label (800 x 200)</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QGroupBox" name="groupBox">
+    <property name="geometry">
+     <rect>
+      <x>15</x>
+      <y>325</y>
+      <width>255</width>
+      <height>80</height>
+     </rect>
+    </property>
+    <property name="title">
+     <string>GroupBox</string>
+    </property>
+   </widget>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>290</x>
+      <y>332</y>
+      <width>255</width>
+      <height>73</height>
+     </rect>
+    </property>
+    <widget class="QLabel" name="label">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>8</y>
+       <width>39</width>
+       <height>20</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Frame</string>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

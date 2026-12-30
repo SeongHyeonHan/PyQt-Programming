@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>130</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>QPushButton의 속성</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QPushButton" name="btnPush">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>20</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>push button</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnDisable">
+    <property name="geometry">
+     <rect>
+      <x>145</x>
+      <y>20</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>enabled</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnFlat">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>20</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>flat</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnCheckable">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>70</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>checkable</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnAutoRepeat">
+    <property name="geometry">
+     <rect>
+      <x>145</x>
+      <y>70</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>autoRepeat</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="btnDefault">
+    <property name="geometry">
+     <rect>
+      <x>270</x>
+      <y>70</y>
+      <width>110</width>
+      <height>35</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>default</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources />
+ <connections />
+</ui>

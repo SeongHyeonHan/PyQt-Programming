@@ -1,0 +1,42 @@
+import sys, subprocess
+from PyQt5.QtGui import QPixmap
+from PyQt5.QtWidgets import *
+
+GUI_FILE_NAME = 'gui'
+subprocess.run([
+    sys.executable,
+    '-m', 'PyQt5.uic.pyuic',
+    '-x', f'{GUI_FILE_NAME}.ui',
+    '-o', f'{GUI_FILE_NAME}.py'
+])
+from gui import Ui_MainWindow
+from Thread import CameraThread
+
+
+class Form(QMainWindow, Ui_MainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setupUi(self)
+        # 스레드 생성 및 시그널 connect 연결
+        self.camera_thread = CameraThread(self)
+        self.camera_thread.send_image.connect(self.handle_data)
+        # 카메라 스레드 스타트
+        self.camera_thread.start()
+
+    def handle_data(self, image):
+        # 스레드가 전달해준 이미지이므로 Pixmap 전환 출력
+        pixmap = QPixmap.fromImage(image)
+        self.lblImg.setPixmap(pixmap)
+
+    def closeEvent(self, event):
+        # 창을 닫기 전에 카메라 스레드를 멈추고 끝날 때까지 기다린다
+        self.camera_thread.stop()
+        self.camera_thread.wait()
+        event.accept()
+
+
+if __name__ == '__main__':
+    app = QApplication(sys.argv)
+    w = Form()
+    w.show()
+    sys.exit(app.exec_())

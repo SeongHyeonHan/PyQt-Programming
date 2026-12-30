@@ -1,0 +1,66 @@
+import cv2
+from PyQt5.QtCore import QThread, pyqtSignal, Qt
+from PyQt5.QtGui import QImage
+from PyQt5.QtMultimedia import QCameraInfo
+
+
+class CameraThread(QThread):
+    send_image = pyqtSignal(QImage)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.running = False
+        self.cap = None
+
+    def run(self):
+        target = self.init_capture()
+        if target < 0: return
+        self.cap = cv2.VideoCapture(target, cv2.CAP_DSHOW)
+        if not self.cap.isOpened(): return
+        self.running = True
+        while self.running:
+            if not self.process_video_frame(): break
+        if self.cap and self.cap.isOpened():
+            self.cap.release()
+        self.running = False
+
+    def init_capture(self):
+        cameras = QCameraInfo.availableCameras()
+        if not cameras:
+            print("연결된 카메라 장치가 없습니다!")
+            return -1
+
+        for i, camera in enumerate(cameras):
+            print(f"{i}번 카메라: {camera.description()}")
+
+        target_index = 0
+        if len(cameras) > target_index:
+            print(f"현재 선택된 카메라: {cameras[target_index].description()}")
+            return target_index
+        else:
+            print("지정한 카메라 인덱스를 찾을 수 없어 기본 0번을 사용합니다.")
+            return 0
+
+    def process_video_frame(self):
+        ret, cv_img = self.cap.read()
+        if not ret:
+            print("프레임을 읽지 못했습니다.")
+            return False
+
+        # BGR -> RGB 변환
+        rgb_image = cv2.cvtColor(cv_img, cv2.COLOR_BGR2RGB)
+        # 이미지 크기 및 채널 정보
+        h, w, ch = rgb_image.shape
+        # 한 줄의 바이트 수 계산
+        bytes_per_line = ch * w
+        # NumPy 배열을 QImage로 변환
+        convert_to_qt_format = QImage(
+            rgb_image.data, w, h, bytes_per_line, QImage.Format_RGB888).copy()
+        # 640x480 크기에 맞게 비율을 유지하며 스케일링
+        p = convert_to_qt_format.scaled(640, 480, Qt.KeepAspectRatio)
+        # 변환된 이미지 전달
+        self.send_image.emit(p)
+        return True
+
+    def stop(self):
+        self.running = False
